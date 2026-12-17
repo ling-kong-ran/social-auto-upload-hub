@@ -13,15 +13,17 @@ from werkzeug.utils import secure_filename
 from conf import BASE_DIR
 from myUtils.login import get_tencent_cookie, douyin_cookie_gen, get_ks_cookie, xiaohongshu_cookie_gen
 from myUtils.postVideo import post_video_tencent, post_video_DouYin, post_video_ks, post_video_xhs
+from sau_hub import hub_bp
 
 active_queues = {}
 app = Flask(__name__)
 
 #允许所有来源跨域访问
 CORS(app)
+app.register_blueprint(hub_bp)
 
-# 限制上传文件大小为160MB
-app.config['MAX_CONTENT_LENGTH'] = 160 * 1024 * 1024
+# 限制上传文件大小为1GB（支持高清宣传片）
+app.config['MAX_CONTENT_LENGTH'] = 1024 * 1024 * 1024
 
 # 获取当前目录（假设 index.html 和 assets 在这里）
 current_dir = os.path.dirname(os.path.abspath(__file__))

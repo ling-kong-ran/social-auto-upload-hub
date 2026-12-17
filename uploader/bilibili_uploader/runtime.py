@@ -16,7 +16,7 @@ GITHUB_RELEASE_API = "https://api.github.com/repos/biliup/biliup/releases/latest
 
 
 def get_biliup_runtime_root() -> Path:
-    return Path.home() / ".social-auto-upload" / "tools" / "biliup"
+    return Path(__file__).resolve().parents[2] / ".runtime" / "biliup"
 
 
 def _normalize_system(system_name: str | None = None) -> str:

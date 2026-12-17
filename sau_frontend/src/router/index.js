@@ -3,11 +3,21 @@ import Dashboard from '../views/Dashboard.vue'
 import AccountManagement from '../views/AccountManagement.vue'
 import MaterialManagement from '../views/MaterialManagement.vue'
 import PublishCenter from '../views/PublishCenter.vue'
+import MultiPublish from '../views/MultiPublish.vue'
 import About from '../views/About.vue'
 
 const routes = [
   {
     path: '/',
+    redirect: '/multi-publish'
+  },
+  {
+    path: '/multi-publish',
+    name: 'MultiPublish',
+    component: MultiPublish
+  },
+  {
+    path: '/dashboard',
     name: 'Dashboard',
     component: Dashboard
   },

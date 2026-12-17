@@ -185,6 +185,14 @@ package-lock.json
 
 # database
 db/database.db
+db/hub_accounts.json
+db/hub_projects.json
+db/hub_jobs.json
+
+# local runtime (biliup, browsers, profiles)
+.runtime/
+qrcode.png
+verify_code.txt
 
 # 临时文件夹
 cookiesFile

@@ -16,9 +16,13 @@
             text-color="#fff"
             active-text-color="#409EFF"
           >
-            <el-menu-item index="/">
+            <el-menu-item index="/multi-publish">
+              <el-icon><Promotion /></el-icon>
+              <span>多平台一键发布</span>
+            </el-menu-item>
+            <el-menu-item index="/dashboard">
               <el-icon><HomeFilled /></el-icon>
-              <span>首页</span>
+              <span>首页概览</span>
             </el-menu-item>
             <el-menu-item index="/account-management">
               <el-icon><User /></el-icon>
@@ -63,7 +67,7 @@ import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   HomeFilled, User, DataAnalysis,
-  Fold, Picture, Upload
+  Fold, Picture, Upload, Promotion
 } from '@element-plus/icons-vue'
 
 const route = useRoute()

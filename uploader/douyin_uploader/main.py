@@ -973,7 +973,9 @@ class DouYinVideo(DouYinBaseUploader):
         await self.validate_upload_args()
         douyin_logger.info(_msg("🥳", "上传前检查通过"))
 
-        browser = await playwright.chromium.launch(headless=self.headless, channel="chromium", args=["--no-sandbox", "--disable-blink-features=AutomationControlled"])
+        _dy_exe = next((p for p in (r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Program Files\Microsoft\Edge\Application\msedge.exe") if os.path.isfile(p)), None)
+        _dy_kw = {"executable_path": _dy_exe} if _dy_exe else {"channel": "chromium"}
+        browser = await playwright.chromium.launch(headless=self.headless, args=["--no-sandbox", "--disable-blink-features=AutomationControlled", "--no-proxy-server"], **_dy_kw)
         context = await browser.new_context(
             storage_state=f"{self.account_file}",
             permissions=["geolocation"],
@@ -1232,7 +1234,9 @@ class DouYinNote(DouYinBaseUploader):
         await self.validate_upload_args()
         douyin_logger.info(_msg("🥳", "图文上传前检查通过"))
 
-        browser = await playwright.chromium.launch(headless=self.headless, channel="chromium", args=["--no-sandbox", "--disable-blink-features=AutomationControlled"])
+        _dy_exe = next((p for p in (r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Program Files\Microsoft\Edge\Application\msedge.exe") if os.path.isfile(p)), None)
+        _dy_kw = {"executable_path": _dy_exe} if _dy_exe else {"channel": "chromium"}
+        browser = await playwright.chromium.launch(headless=self.headless, args=["--no-sandbox", "--disable-blink-features=AutomationControlled", "--no-proxy-server"], **_dy_kw)
         context = await browser.new_context(
             storage_state=f"{self.account_file}",
             permissions=["geolocation"],
